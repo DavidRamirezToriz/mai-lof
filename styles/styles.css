@@ -1,0 +1,104 @@
+:root {
+    --pergamino: #F5E6BE; /* Color papel viejo */
+    --pergamino-claro: #FCF5E5;
+    --lacre: #A62C2B; /* Rojo de sello de cera */
+    --sepia: #704214;
+    --cafe-suave: #D2B48C;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { 
+    background-color: var(--pergamino); 
+    color: var(--sepia);
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Header tipo Sobre */
+.sobre_postal {
+    background-color: var(--lacre);
+    padding: 5rem 1rem;
+    text-align: center;
+    color: var(--pergamino);
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);
+    margin-bottom: 4rem;
+}
+
+.titulo_carta a {
+    font-family: 'Lobster Two', sans-serif;
+    font-size: clamp(3rem, 10vw, 5rem);
+    color: var(--pergamino);
+    text-decoration: none;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+}
+
+.sello_lacre {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.2));
+}
+
+.dedicatoria { font-style: italic; letter-spacing: 2px; opacity: 0.9; }
+
+/* Contenedor de Historias */
+.contenedor_historias { display: flex; flex-direction: column; gap: 5rem; padding: 1rem; }
+
+.carta_item {
+    display: flex;
+    flex-direction: column; /* Móvil primero */
+    background-color: var(--pergamino-claro);
+    border: 1px solid var(--cafe-suave);
+    padding: 1.5rem;
+    box-shadow: 5px 5px 15px rgba(112, 66, 20, 0.1);
+}
+
+.foto_sepia img {
+    width: 100%;
+    filter: sepia(0.3) contrast(1.1); /* Toque antiguo a la foto */
+    border: 5px solid white;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+}
+
+.texto_manuscrito { padding: 2rem 1rem; text-align: center; }
+
+.texto_manuscrito h2 { 
+    font-family: 'Lobster Two', sans-serif; 
+    color: var(--lacre); 
+    font-size: 2.5rem; 
+}
+
+.texto_manuscrito p { font-size: 1.1rem; line-height: 1.6; font-weight: 300; }
+
+/* Galería y Carrusel */
+.galeria_vintage { margin-top: 6rem; text-align: center; }
+
+.titulo_seccion { font-family: 'Lobster Two', sans-serif; color: var(--lacre); font-size: 3rem; margin-bottom: 2rem; }
+
+#carruselAmor { 
+    max-width: 900px; 
+    margin: 0 auto; 
+    border: 15px solid var(--pergamino-claro); 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.carousel-item img { height: 450px; object-fit: cover; }
+
+/* Footer */
+.pie_postal {
+    background-color: var(--lacre);
+    color: var(--pergamino);
+    padding: 4rem 1rem;
+    text-align: center;
+    margin-top: 6rem;
+    font-family: 'Lobster Two', sans-serif;
+}
+
+.fecha_aniversario { font-family: 'Montserrat'; font-size: 0.8rem; text-transform: uppercase; margin-top: 1rem; opacity: 0.7; }
+
+/* RESPONSIVO PARA COMPUTADORA */
+@media (min-width: 992px) {
+    .carta_item { flex-direction: row; align-items: center; gap: 3rem; padding: 3rem; }
+    .carta_item:nth-child(even) { flex-direction: row-reverse; }
+    .foto_sepia, .texto_manuscrito { flex: 1; }
+    .carousel-item img { height: 600px; }
+}
